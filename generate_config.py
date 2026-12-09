@@ -102,6 +102,9 @@ def generate_postfix_config():
             # Set up mynetworks
             use_mynetworks_flag = (environ.get('MYNETWORKS') is not None)
 
+            # Set up nessagesize
+            use_messagesize_flag = (environ.get('POSTFIX_MESSAGE_SIZE_LIMIT') is not None)
+
             # Generate config_file file.
             config_file.write(template.render(
                 env=environ,
@@ -113,8 +116,8 @@ def generate_postfix_config():
                 relay_host_port=relay_host_port_flag,
                 use_dqn=use_dqn_flag,
                 use_mynetworks=use_mynetworks_flag,
+                use_messagesize=use_messagesize_flag,
             ))
-
 
 def main():
     """Generate Certbot and/or Postfix's configuration files."""
