@@ -48,11 +48,6 @@ myhostname = {{ env['POSTFIX_FQDN'] }}
 mydomain = {{ env['ALIASES_DEFAULT_DOMAIN'] }}
 myorigin = {{ env['ALIASES_DEFAULT_DOMAIN'] }}
 
-{% if use_messagesize %}
-# Set Message Size Limit
-message_size_limit = {{ env['POSTFIX_MESSAGE_SIZE_LIMIT'] }}
-{% endif %}
-
 relay_domains = pgsql:/etc/postfix/pgsql-relay-domains.cf
 transport_maps = pgsql:/etc/postfix/pgsql-transport-maps.cf
 
@@ -150,4 +145,12 @@ smtp_sasl_tls_security_options = noanonymous
 # Turn on tls encryption
 #smtp_tls_security_level = encrypt
 #header_size_limit = 4096000
+{% endif %}
+
+{% if use_messagesize %}
+# Set Message Size Limit
+message_size_limit = {{ env['POSTFIX_MESSAGE_SIZE_LIMIT'] }}
+{% else %}
+# Default Message Size Limit to 25MB
+message_size_limit = 25600000
 {% endif %}
