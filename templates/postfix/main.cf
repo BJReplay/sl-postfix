@@ -13,9 +13,8 @@ append_dot_mydomain = no
 
 readme_directory = no
 
-# See http://www.postfix.org/COMPATIBILITY_README.html -- default to 2 on
-# fresh installs.
-compatibility_level = 3.6
+# See http://www.postfix.org/COMPATIBILITY_README.html
+compatibility_level = 3.11
 
 # TLS parameters for SMTP (outgoing mail)
 smtp_tls_security_level = may
@@ -48,6 +47,9 @@ mydestination =
 myhostname = {{ env['POSTFIX_FQDN'] }}
 mydomain = {{ env['ALIASES_DEFAULT_DOMAIN'] }}
 myorigin = {{ env['ALIASES_DEFAULT_DOMAIN'] }}
+
+# Set Message Size Limit
+message_size_limit = {{ env['POSTFIX_MESSAGE_SIZE_LIMIT'] }}
 
 relay_domains = pgsql:/etc/postfix/pgsql-relay-domains.cf
 transport_maps = pgsql:/etc/postfix/pgsql-transport-maps.cf
@@ -146,9 +148,4 @@ smtp_sasl_tls_security_options = noanonymous
 # Turn on tls encryption
 #smtp_tls_security_level = encrypt
 #header_size_limit = 4096000
-{% endif %}
-
-{% if proxy_protocol %}
-# Enable Proxy Protocol if postfix is behind a reverse proxy that can use Proxy Protocol like traefik or haproxy.
-smtpd_upstream_proxy_protocol = haproxy
 {% endif %}
