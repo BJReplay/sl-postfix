@@ -48,6 +48,9 @@ myhostname = {{ env['POSTFIX_FQDN'] }}
 mydomain = {{ env['ALIASES_DEFAULT_DOMAIN'] }}
 myorigin = {{ env['ALIASES_DEFAULT_DOMAIN'] }}
 
+# Set Message Size Limit
+message_size_limit = {{ env['POSTFIX_MESSAGE_SIZE_LIMIT'] }}
+
 relay_domains = pgsql:/etc/postfix/pgsql-relay-domains.cf
 transport_maps = pgsql:/etc/postfix/pgsql-transport-maps.cf
 
