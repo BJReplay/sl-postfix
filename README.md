@@ -1,9 +1,16 @@
 # Docker Image for SimpleLogin Postfix
 
-No official Postfix image, tailor-made for [SimpleLogin](https://simplelogin.io/),
-currently exists.
+An official Postfix image, tailor-made for [SimpleLogin](https://simplelogin.io/),
+already exists, and it used to be a bit naff.
 
-Let's fix that, by providing to the community something very lightweight,
+I used to build my own for a long time, but stopped, and reverted to [upstream](https://github.com/simple-login/simplelogin-postfix-docker) once
+they got their act together with a decent multi-arch version that was reasonably updated.
+
+You should use that if you can.
+
+If you don't need the [customisations](#customisations) below, stick to upstream.
+
+This is just like upstream, but adds additional settings as noted below.  It is  very lightweight, 
 secure\* (with [Let's Encrypt](https://letsencrypt.org/) support) and simple to use 💖
 
 **Compatibility:** this image supports SimpleLogin **v3** and **v4** compatibility modes.
@@ -34,6 +41,20 @@ Setting     | Description
 **POSTFIX_PROXY_PROTOCOL_PORT** | Port for the Proxy Protocol listener when **ENABLE_PROXY_PROTOCOL** is enabled. Defaults to `10025`. Must not be `25`, and should not be published publicly.
 **MYNETWORKS** | Authorized networks (CIDR format) from which Postfix will forward mail. If unset, Postfix trusts the whole Docker subnet (`mynetworks_style = subnet`); set this explicitly when other containers share the network.
 
+## Customisations
+
+**Custom Setting** | Description
+------------------ | -------------------------------------------
+**POSTFIX_MESSAGE_SIZE_LIMIT** | Override default message size.  Defaults to `25600000` if not specified, which is greater than the normal upstream default of `10240000`.
+
+### Docker Image
+
+See [Docker Hub](https://hub.docker.com/repository/docker/bjreplay/sl-postfix/tags) for images - an image is pushed to docker on commit to main.
+
+`docker pull bjreplay/sl-postfix:master` 
+
+You can subsitute `bjreplay/sl-postfix:master` in your docker or docker compose for the existing `simple-login/postfix` container - note that the image name **is different** so you do need to change both.
+
 When upgrading from an image where **ENABLE_PROXY_PROTOCOL** affected port `25`, point your reverse proxy at **POSTFIX_PROXY_PROTOCOL_PORT** (default `10025`) and keep SimpleLogin pointed at `postfix:25`.
 
 ## Operational notes
@@ -46,7 +67,7 @@ When upgrading from an image where **ENABLE_PROXY_PROTOCOL** affected port `25`,
 
 \* automatic renewal is managed with [Certbot](https://certbot.eff.org/) and shouldn't fail, unless you have reached Let's Encrypt [rate limits](https://letsencrypt.org/docs/rate-limits/)
 
-**NOTE**: This project is a fork of [Kloügle](https://github.com/arugifa/klougle).
+**NOTE**: This project is a fork of [simple-login](https://github.com/simple-login/simplelogin-postfix-docker).
 
 ## Examples
 
